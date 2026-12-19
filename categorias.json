@@ -1,0 +1,430 @@
+{
+  "categorias": [
+    {
+      "id": "categoria-1",
+      "nombre": "CALZA CON FRUNCE",
+      "cantidadNominados": 9,
+      "nominados": [
+        {
+          "nombre": "CANJELA",
+          "descripcion": "Breve descripción del nominado.",
+          "video": "videos/categoria1-nominado1.mp4",
+          "formato": "vertical"
+        },
+        {
+          "nombre": "BUTO MALO",
+          "descripcion": "Breve descripción del nominado.",
+          "video": "videos/categoria1-nominado2.mp4",
+          "formato": "cuadrado"
+        },
+        {
+          "nombre": "ANTO RACCA",
+          "descripcion": "Breve descripción del nominado.",
+          "video": "videos/categoria1-nominado3.mp4",
+          "formato": "horizontal"
+        },
+        {
+          "nombre": "LOLITA LATORRE",
+          "descripcion": "Breve descripción del nominado.",
+          "video": "videos/categoria1-nominado4.mp4"
+        },
+        {
+          "nombre": "GALITARI (falsa Roro)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": "videos/categoria1-nominado4.mp4"
+        },
+        {
+          "nombre": "SOFI MAURE",
+          "descripcion": "Breve descripción del nominado.",
+          "video": "videos/categoria1-nominado4.mp4"
+        },
+        {
+          "nombre": "GREGO ROSELLO (Bolixe Caramelo)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": "videos/categoria1-nominado4.mp4"
+        },
+        {
+          "nombre": "YANINA LATORRE (en el vip papal)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": "videos/categoria1-nominado4.mp4"
+        },
+        {
+          "nombre": "Angelita lc (y su babyshower)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": "videos/categoria1-nominado4.mp4"
+        }
+      ],
+      "ganador": "Luis Méndez"
+    },
+    {
+      "id": "categoria-2",
+      "nombre": "FRASE DEL AÑO",
+      "cantidadNominados": 6,
+      "nominados": [
+        {
+          "nombre": "El perro no tomó falopa del espejo - Facundo Moyano",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Tu orto negro dirigió, puta - Candela Sánchez Furyó",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Vamos al cine, vamos al cine, vamos al cine, vamos a ver La Odisea! - Facundo Moyano",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Yo solo soy un chico de 26 años...  -Laureano Gieco",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Hola guapa, a que hora vas pa´el curro? - Luciano Castro",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Hola Wanda, añamembuy ñandú tereré, que hora e´allá boluda? - Cheba",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        }
+      ],
+      "ganador": "Carla Ibarra"
+    },
+    {
+      "id": "categoria-3",
+      "nombre": "LUNA EN ARIES (brote del año)",
+      "cantidadNominados": 5,
+      "nominados": [
+        {
+          "nombre": "CANJELA vs. Anita",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "CANJELA vs. Nana in Seúl",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "LU DEBESA vs. las manifestaciones (plaza del sol)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "ASADO DE FASO vs. la otaku y el femboy",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "tiktokers biyuteri",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        }
+      ],
+      "ganador": "Diego Salas"
+    },
+    {
+      "id": "categoria-4",
+      "nombre": "ESCRACHADO DEL AÑO",
+      "cantidadNominados": 7,
+      "nominados": [
+        {
+          "nombre": "Santi Maratea (escrachado por Nata Rod)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Laureano Gieco (escrachado por Agus Darre)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Roro (por todo internet y Galitari)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Luciano Castro (por una amiga de Fernanda Iglesias)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Kami Franco (por su propia mamá)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Alejndro Stoessel (por su propia hija, Tini Stoessel)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "GALITARI (por mi y por el español tiktoker)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        }
+      ],
+      "ganador": "Marina Pons"
+    },
+    {
+      "id": "categoria-5",
+      "nombre": "BIGOTE DE CARNE DEL AÑO",
+      "cantidadNominados": 5,
+      "nominados": [
+        {
+          "nombre": "Agus Darre",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Lu Debesa",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Candela Sánchez Furyó (alias Canjela)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "La China Suárez",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Clavicular",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        }
+      ],
+      "ganador": "Tomás Rey"
+    },
+    {
+      "id": "categoria-6",
+      "nombre": "AMENAZA DEL AÑO",
+      "cantidadNominados": 3,
+      "nominados": [
+        {
+          "nombre": "Ni el felpudo te va a quedar (en referencia a Mochi)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Todos los videos DENUNCIADOS! Por acoso e intimidación",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Estimada Marina: Solo te pido que bajes el video porque me afecta y esto no es una amenaza, pero te pueden citar para declarar. Vos sabras que hacer.",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        }
+      ],
+      "ganador": "Lucía Vega"
+    },
+    {
+      "id": "categoria-7",
+      "nombre": "Deje de mentir, nadie le cree. María de Avellaneda. (MENTIROSO DEL AÑO)",
+      "cantidadNominados": 6,
+      "nominados": [
+        {
+          "nombre": "Laureano Gieco",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Candela Sánchez Furyó (alias Canjela)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Galitari (alias Falsa Roro)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Sunny (la falsa autista)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Javier Ceriani (Engendro, malevolo, loca mala, siniestro, patética, de todo)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Sofi Maure (yo no meti a nadie a 0nly fans)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        }
+      ],
+      "ganador": "Pablo Duarte"
+    },
+    {
+      "id": "categoria-8",
+      "nombre": "ESTAFA DEL AÑO",
+      "cantidadNominados": 4,
+      "nominados": [
+        {
+          "nombre": "El curso de Wanda Nara",
+          "descripcion": "Breve descripción del nominado.",
+          "video": "https://drive.google.com/file/d/1ROlUn_j8wxAMZS-if8fc-4Hv_dI7EVT6/view?usp=drive_link"
+        },
+        {
+          "nombre": "Soñé con vos de Laureano Gieco",
+          "descripcion": "Breve descripción del nominado.",
+          "video": "https://drive.google.com/file/d/1onhdwwnknAtt5DoEzlQVzIvSb6f4R2Wp/view?usp=drive_link"
+        },
+        {
+          "nombre": "Los cursos del colorado Petero",
+          "descripcion": "Breve descripción del nominado.",
+          "video": "https://drive.google.com/file/d/1FDw3aV699abt_FZF_7F8x4tEi_o4ed0W/view?usp=drive_link"
+        },
+        {
+          "nombre": "Alejandro Stoessel como manager",
+          "descripcion": "Breve descripción del nominado.",
+          "video": "https://drive.google.com/file/d/1FnKf6ruZfybjWNHErRojzPjG1bx5tupG/view?usp=drive_link"
+        }
+      ],
+      "ganador": "Ana Torres"
+    },
+    {
+      "id": "categoria-9",
+      "nombre": "GORDA PORCEL (CATEGORIA DE GENTE HORRENDA)",
+      "cantidadNominados": 4,
+      "nominados": [
+        {
+          "nombre": "JU de (CAMI Y JU)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "CAMI Y JU VERSIÓN LESBIANAS",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "MIKA RODRI",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "MURIEL (ESPOSA DE LICHA MARTINEZ)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        }
+      ],
+      "ganador": "Luis Méndez"
+    },
+    {
+      "id": "categoria-10",
+      "nombre": "FIGURA DEL AÑO",
+      "cantidadNominados": 12,
+      "nominados": [
+        {
+          "nombre": "Norita",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Flow Pari Pari",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Miriam (dos grandes razones)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Aye",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Loba bilingüe",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Norma (vieja vampireza que cocina milanesas)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Chuchu Barrios",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Tobias (no te sale una bien, las malas te rodean... )",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Mario Mendoza (viejo wiskero)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Elsa Tebere (poetisa del amor)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Elina Constantini",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "BELTRANS Briones",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        }
+      ],
+      "ganador": "Carla Ibarra"
+    },
+    {
+      "id": "categoria-11",
+      "nombre": "MOMENTO MOMISTICO",
+      "cantidadNominados": 6,
+      "nominados": [
+        {
+          "nombre": "Momo presidente (marxa universitaria)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Momo Ricotero (funado por Griffito)",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Momo Monopatin eléctrico",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Momo en el superclásico",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Momo beboteando en el vidrio de la ventana de su casa",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        },
+        {
+          "nombre": "Momo, te gusta Frank Sinatra? Obvio! THE VOICE... Clave Frank Sinatra... Mi abuela escuchaba Frank Sinatra.",
+          "descripcion": "Breve descripción del nominado.",
+          "video": ""
+        }
+      ],
+      "ganador": "Diego Salas"
+    }
+  ]
+}
