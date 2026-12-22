@@ -192,7 +192,8 @@
   }
   // ---------- CONFETI ----------
   var cv = document.getElementById("confetti"), cx = cv.getContext("2d");
-  var bits = [], raf = null, spawnUntil = 0;
+  var bits = [], raf = null, spawnUntil = 0, last = 0;
+  var VELOCIDAD = 1.8; // 1 = como antes; más alto = confeti más rápido
   var COLORS = ["#f3dfae", "#d9b877", "#c99a4e", "#a9803f", "#ffffff", "#e9c98a"];
 
   function sizeCanvas() {
@@ -221,13 +222,16 @@
   function frame(t) {
     var W = cv.clientWidth, H = cv.clientHeight;
     cx.clearRect(0, 0, W, H);
+    // Según el tiempo real, para que no vaya lento en equipos con pocos cuadros por segundo.
+    var k = VELOCIDAD * (last ? Math.min(t - last, 50) / 16.7 : 1);
+    last = t;
     if (t < spawnUntil && Math.random() < 0.6) {                      // lluvia suave desde arriba
       addBit(Math.random() * W, -12, (Math.random() - 0.5) * 2, 2 + Math.random() * 2);
     }
     bits = bits.filter(function (b) { return b.y < H + 30; });
     bits.forEach(function (b) {
-      b.vy += 0.22; b.vx *= 0.985; b.vy *= 0.985;
-      b.sway += 0.08; b.x += b.vx + Math.sin(b.sway) * 0.8; b.y += b.vy; b.rot += b.vr;
+      b.vy += 0.22 * k; b.vx *= Math.pow(0.985, k); b.vy *= Math.pow(0.985, k);
+      b.sway += 0.08 * k; b.x += (b.vx + Math.sin(b.sway) * 0.8) * k; b.y += b.vy * k; b.rot += b.vr * k;
       cx.save();
       cx.translate(b.x, b.y); cx.rotate(b.rot);
       cx.scale(1, Math.abs(Math.cos(b.sway)) * 0.8 + 0.2);            // efecto de giro 3D
@@ -239,6 +243,7 @@
   function startConfetti() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     sizeCanvas(); bits = [];
+    last = 0;
     burst();
     spawnUntil = performance.now() + 3500;
     if (!raf) raf = requestAnimationFrame(frame);
