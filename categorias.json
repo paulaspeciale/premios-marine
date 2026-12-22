@@ -9,46 +9,46 @@
           "nombre": "CANJELA",
           "descripcion": "Breve descripción del nominado.",
           "video": "videos/categoria1-nominado1.mp4",
-          "formato": "vertical"
+		    "formato": "vertical"
         },
         {
           "nombre": "BUTO MALO",
           "descripcion": "Breve descripción del nominado.",
           "video": "videos/categoria1-nominado2.mp4",
-          "formato": "cuadrado"
+		   "formato": "cuadrado"
         },
         {
           "nombre": "ANTO RACCA",
           "descripcion": "Breve descripción del nominado.",
           "video": "videos/categoria1-nominado3.mp4",
-          "formato": "horizontal"
+		   "formato": "horizontal"
+		  
         },
         {
           "nombre": "LOLITA LATORRE",
           "descripcion": "Breve descripción del nominado.",
           "video": "videos/categoria1-nominado4.mp4"
         },
-        {
+		 {
           "nombre": "GALITARI (falsa Roro)",
           "descripcion": "Breve descripción del nominado.",
           "video": "videos/categoria1-nominado4.mp4"
         },
-        {
+		 {
           "nombre": "SOFI MAURE",
           "descripcion": "Breve descripción del nominado.",
           "video": "videos/categoria1-nominado4.mp4"
         },
-        {
+		 {
           "nombre": "GREGO ROSELLO (Bolixe Caramelo)",
           "descripcion": "Breve descripción del nominado.",
           "video": "videos/categoria1-nominado4.mp4"
         },
-        {
+		 {
           "nombre": "YANINA LATORRE (en el vip papal)",
           "descripcion": "Breve descripción del nominado.",
           "video": "videos/categoria1-nominado4.mp4"
-        },
-        {
+        }, {
           "nombre": "Angelita lc (y su babyshower)",
           "descripcion": "Breve descripción del nominado.",
           "video": "videos/categoria1-nominado4.mp4"
@@ -76,7 +76,7 @@
           "descripcion": "Breve descripción del nominado.",
           "video": ""
         },
-        {
+		 {
           "nombre": "Yo solo soy un chico de 26 años...  -Laureano Gieco",
           "descripcion": "Breve descripción del nominado.",
           "video": ""
@@ -152,7 +152,7 @@
           "descripcion": "Breve descripción del nominado.",
           "video": ""
         },
-        {
+		  {
           "nombre": "Kami Franco (por su propia mamá)",
           "descripcion": "Breve descripción del nominado.",
           "video": ""
@@ -272,22 +272,22 @@
         {
           "nombre": "El curso de Wanda Nara",
           "descripcion": "Breve descripción del nominado.",
-          "video": "https://drive.google.com/file/d/1ROlUn_j8wxAMZS-if8fc-4Hv_dI7EVT6/view?usp=drive_link"
+          "video": "https://drive.google.com/file/d/1FDw3aV699abt_FZF_7F8x4tEi_o4ed0W/view?usp=drive_link"
         },
         {
           "nombre": "Soñé con vos de Laureano Gieco",
           "descripcion": "Breve descripción del nominado.",
-          "video": "https://drive.google.com/file/d/1onhdwwnknAtt5DoEzlQVzIvSb6f4R2Wp/view?usp=drive_link"
+          "video": "https://drive.google.com/file/d/1FnKf6ruZfybjWNHErRojzPjG1bx5tupG/view?usp=drive_link"
         },
         {
           "nombre": "Los cursos del colorado Petero",
           "descripcion": "Breve descripción del nominado.",
-          "video": "https://drive.google.com/file/d/1FDw3aV699abt_FZF_7F8x4tEi_o4ed0W/view?usp=drive_link"
+          "video": "https://drive.google.com/file/d/1onhdwwnknAtt5DoEzlQVzIvSb6f4R2Wp/view?usp=drive_link"
         },
         {
           "nombre": "Alejandro Stoessel como manager",
           "descripcion": "Breve descripción del nominado.",
-          "video": "https://drive.google.com/file/d/1FnKf6ruZfybjWNHErRojzPjG1bx5tupG/view?usp=drive_link"
+          "video": ""
         }
       ],
       "ganador": "Ana Torres"
@@ -344,8 +344,7 @@
           "nombre": "Aye",
           "descripcion": "Breve descripción del nominado.",
           "video": ""
-        },
-        {
+        },{
           "nombre": "Loba bilingüe",
           "descripcion": "Breve descripción del nominado.",
           "video": ""
@@ -364,8 +363,7 @@
           "nombre": "Tobias (no te sale una bien, las malas te rodean... )",
           "descripcion": "Breve descripción del nominado.",
           "video": ""
-        },
-        {
+        },{
           "nombre": "Mario Mendoza (viejo wiskero)",
           "descripcion": "Breve descripción del nominado.",
           "video": ""

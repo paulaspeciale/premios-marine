@@ -40,7 +40,7 @@
   CATS.forEach(function (c, i) {
     var b = document.createElement("button");
     b.className = "card";
-    b.innerHTML = icon + '<span class="' + (c.name.length > 40 ? "long" : "") + '">' + c.name + "</span><small>" + c.count + " nominados</small>";
+    b.innerHTML = icon + "<span>" + c.name + "</span><small>" + c.count + " nominados</small>";
     b.addEventListener("click", function () {
       if (i === cur) location.hash = c.id; else go(i);
     });
@@ -95,56 +95,65 @@
     document.getElementById("cats").scrollIntoView({ behavior: "smooth" });
   };
 
-  // ---------- LINKS DE GOOGLE DRIVE ----------
-  // Convierte un link de Drive (compartido) en la URL de vista embebida; si no es de Drive devuelve null.
-  function driveEmbed(url) {
-    var m = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || url.match(/drive\.google\.com\/(?:open|uc)\?[^#]*id=([\w-]+)/);
-    return m ? "https://drive.google.com/file/d/" + m[1] + "/preview" : null;
+  // ---------- PÁGINA DE CATEGORÍA ----------
+  var currentCat = null, sel = 0;
+  var player = document.getElementById("player");
+  var thumbs = document.getElementById("thumbs");
+
+  // Muestra el nominado i arriba. Con play=true el video arranca solo.
+  function select(i, play) {
+    var list = currentCat.cands;
+    sel = (i + list.length) % list.length;
+    var p = list[sel];
+    document.getElementById("pname").textContent = p.name;
+    document.getElementById("pdesc").textContent = p.desc;
+
+    [].forEach.call(thumbs.children, function (t, n) {
+      t.setAttribute("aria-pressed", n === sel);
+    });
+    // Centra la miniatura elegida sin mover la página.
+    var t = thumbs.children[sel];
+    thumbs.scrollTo({ left: t.offsetLeft - (thumbs.clientWidth - t.offsetWidth) / 2, behavior: "smooth" });
+
+    player.innerHTML = "";
+    if (p.src && play) return playVideo(p);
+    var v = document.createElement("button");
+    v.className = "vid";
+    v.setAttribute("aria-label", "Reproducir video de " + p.name);
+    v.innerHTML = '<span class="play"></span>' + (p.src ? "" : '<span class="soon">Video próximamente</span>');
+    v.onclick = function () { if (p.src) playVideo(p); };
+    player.appendChild(v);
   }
 
-  // ---------- PÁGINA DE CATEGORÍA ----------
-  var currentCat = null;
+  function playVideo(p) {
+    var el = document.createElement("video");
+    el.src = p.src; el.controls = true; el.autoplay = true; el.playsInline = true;
+    player.innerHTML = "";
+    player.appendChild(el);
+  }
 
   function showCat(c) {
     currentCat = c;
     document.getElementById("ctitle").textContent = c.name;
-    var box = document.getElementById("vids");
-    box.innerHTML = "";
-    c.cands.forEach(function (p) {
-      var d = document.createElement("div");
-      d.className = "cand f-" + p.fmt;
-
-      var v = document.createElement("button");
-      v.className = "vid";
-      v.setAttribute("aria-label", "Reproducir video de " + p.name);
-      v.innerHTML = '<span class="play"></span>' + (p.src ? "" : '<span class="soon">Video próximamente</span>');
-      v.onclick = function () {
-        if (!p.src) return;
-        var embed = driveEmbed(p.src);
-        var el;
-        if (embed) {
-          el = document.createElement("iframe");
-          el.src = embed;
-          el.allow = "autoplay; fullscreen";
-          el.allowFullscreen = true;
-          el.title = "Video de " + p.name;
-        } else {
-          el = document.createElement("video");
-          el.src = p.src; el.controls = true; el.autoplay = true; el.playsInline = true;
-          // Ajusta la tarjeta al formato real del video (por si el JSON no coincide).
-          el.addEventListener("loadedmetadata", function () {
-            var r = el.videoWidth / el.videoHeight;
-            d.className = "cand f-" + (r < 0.85 ? "vertical" : r > 1.2 ? "horizontal" : "cuadrado");
-          });
-        }
-        v.replaceWith(el);
-      };
-
-      d.appendChild(v);
-      d.insertAdjacentHTML("beforeend", "<h4>" + p.name + "</h4><p>" + p.desc + "</p>");
-      box.appendChild(d);
+    thumbs.innerHTML = "";
+    c.cands.forEach(function (p, i) {
+      var b = document.createElement("button");
+      b.className = "thumb";
+      b.textContent = p.name;
+      b.onclick = function () { select(i, true); };
+      thumbs.appendChild(b);
     });
+    select(0, false);
   }
+
+  document.getElementById("tprev").onclick = function () { select(sel - 1, true); };
+  document.getElementById("tnext").onclick = function () { select(sel + 1, true); };
+  document.addEventListener("keydown", function (e) {
+    if (!currentCat || !modal.hidden || e.target.tagName === "VIDEO") return;
+    if (!document.getElementById("cat").classList.contains("on")) return;
+    if (e.key === "ArrowLeft") select(sel - 1, true);
+    else if (e.key === "ArrowRight") select(sel + 1, true);
+  });
 
   // ---------- MODAL DEL GANADOR ----------
   var modal = document.getElementById("modal");
@@ -152,6 +161,8 @@
 
   function openModal() {
     if (!currentCat) return;
+    var playing = player.querySelector("video");
+    if (playing) playing.pause();
     document.getElementById("mcat").textContent = currentCat.name;
     document.getElementById("mname").textContent = currentCat.winner;
     modal.hidden = false;
@@ -233,6 +244,7 @@
   function route() {
     stopConfetti();
     modal.hidden = true;
+    player.innerHTML = "";   // corta el video al cambiar de página
     var h = location.hash.slice(1);
     var c = CATS.filter(function (x) { return x.id === h; })[0];
     document.getElementById("home").classList.toggle("on", !c);
