@@ -7,13 +7,14 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#cats">Saltar a las categorías</a>
 <header><b>PREMIOS Marine 2026</b><span>Gala de reconocimientos</span></header>
 
 <!-- INICIO -->
 <main id="home" class="view on">
   <section class="hero">
     <div>
-      <h2 class="year">2026</h2>
+      <p class="year">2026</p>
       <h1>Gala de Premiación<br>Votaciones abiertas</h1>
       <p>Once categorías, decenas de candidatos. Elige una categoría en el carrusel y mira el video corto de cada nominado.</p>
       <button class="cta" id="start">Ver categorías</button>
@@ -80,41 +81,51 @@
     </svg>
   </section>
 
-  <h2 class="sec" id="cats">Categorías</h2>
-  <div class="stage" id="stage">
+  <h2 class="sec" id="cats" tabindex="-1">Categorías</h2>
+  <div class="stage" id="stage" role="group" aria-roledescription="carrusel" aria-label="Categorías">
     <button class="arrow l" id="prev" aria-label="Anterior">‹</button>
     <button class="arrow r" id="next" aria-label="Siguiente">›</button>
   </div>
-  <div class="label"><h3 id="lname"></h3><p>Haz clic en la categoría central para ver a los candidatos</p></div>
+  <div class="label"><h3 id="lname"></h3><p>Toca la categoría central para ver a los candidatos</p></div>
   <div class="dots" id="dots"></div>
+  <div class="actions"><button class="back" id="pause" type="button">Pausar carrusel</button></div>
+
+  <section class="music" aria-label="Canción de la gala">
+    <p>Canción de la gala</p>
+    <div id="music"></div>
+  </section>
 </main>
 
 <!-- CATEGORÍA -->
 <main id="cat" class="view">
   <div class="wrap">
     <button class="back" id="back">‹ Volver a las categorías</button>
-    <h2 class="sec" id="ctitle"></h2>
+    <h1 class="sec" id="ctitle" tabindex="-1"></h1>
     <div class="player" id="player"></div>
-    <div class="now" aria-live="polite">
-      <div><h3 id="pname"></h3><p id="pdesc"></p></div>
+    <div class="now">
+      <div aria-live="polite"><h2 id="pname"></h2><p id="pdesc"></p></div>
       <button class="cta" id="winnerBtn">Ver ganador</button>
     </div>
     <div class="strip">
       <button class="arrow l" id="tprev" aria-label="Nominado anterior">‹</button>
-      <div class="thumbs" id="thumbs"></div>
+      <div class="thumbs" id="thumbs" role="group" aria-label="Nominados"></div>
       <button class="arrow r" id="tnext" aria-label="Nominado siguiente">›</button>
     </div>
+    <nav class="catnav" aria-label="Otras categorías">
+      <a id="catPrev"></a>
+      <a id="catNext"></a>
+    </nav>
   </div>
 </main>
 
 <!-- MODAL DEL GANADOR -->
 <div class="modal" id="modal" hidden>
   <canvas id="confetti" aria-hidden="true"></canvas>
-  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="mcat">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="mcat mlabel mname">
     <button class="close" id="mclose" aria-label="Cerrar">×</button>
     <svg class="medal" viewBox="0 0 64 64" fill="none" stroke="#f3dfae" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M32 6l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 24l17-2z"/></svg>
     <p class="mcat" id="mcat"></p>
-    <p class="mlabel">El ganador es</p>
+    <p class="mlabel" id="mlabel">El ganador es</p>
     <h3 class="mname" id="mname"></h3>
   </div>
 </div>

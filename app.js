@@ -1,6 +1,7 @@
 (function () {
   var CATS = [];
   var N = 0;
+  var CANCION = "";
 
   // Los datos viven en categorias.json (nombre, cantidadNominados, nominados y ganador).
   fetch("categorias.json")
@@ -21,6 +22,7 @@
         };
       });
       N = CATS.length;
+      CANCION = data.cancion || "";
       start();
     })
     .catch(function () {
@@ -29,17 +31,19 @@
     });
 
   function start() {
-  var icon = '<svg viewBox="0 0 64 64" fill="none" stroke="#2a1d08" stroke-width="3" stroke-linejoin="round"><path d="M32 6l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 24l17-2z"/></svg>';
+  var icon = '<svg aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke="#2a1d08" stroke-width="3" stroke-linejoin="round"><path d="M32 6l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 24l17-2z"/></svg>';
 
   // ---------- CARRUSEL ----------
   var stage = document.getElementById("stage");
   var dots = document.getElementById("dots");
   var lname = document.getElementById("lname");
-  var cur = 0, timer, cards = [];
+  var cur = 0, timer, cards = [], paused = false, touchX = null;
+  var pauseBtn = document.getElementById("pause");
 
   CATS.forEach(function (c, i) {
     var b = document.createElement("button");
     b.className = "card";
+    b.type = "button";
     b.innerHTML = icon + "<span>" + c.name + "</span><small>" + c.count + " nominados</small>";
     b.addEventListener("click", function () {
       if (i === cur) location.hash = c.id; else go(i);
@@ -47,7 +51,9 @@
     stage.appendChild(b);
     cards.push(b);
 
-    var d = document.createElement("i");
+    var d = document.createElement("button");
+    d.type = "button";
+    d.setAttribute("aria-label", "Ir a " + c.name);
     d.addEventListener("click", function () { go(i); });
     dots.appendChild(d);
   });
@@ -67,24 +73,49 @@
       el.style.zIndex = 10 - a;
       el.style.pointerEvents = a > 2 ? "none" : "auto";
       el.classList.toggle("c", o === 0);
+      el.setAttribute("aria-hidden", a > 2);
       el.tabIndex = o === 0 ? 0 : -1;
     });
-    [].forEach.call(dots.children, function (d, i) { d.classList.toggle("on", i === cur); });
+    [].forEach.call(dots.children, function (d, i) { d.classList.toggle("on", i === cur);
+      if (i === cur) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+    });
     lname.textContent = CATS[cur].name;
   }
 
-  function go(i) { cur = (i + N) % N; render(); auto(); }
+  function go(i) {
+    var onCard = cards.indexOf(document.activeElement) > -1;
+    cur = (i + N) % N;
+    lname.setAttribute("aria-live", "polite"); // solo anuncia cambios pedidos por la persona
+    render();
+    if (onCard) cards[cur].focus({ preventScroll: true });
+    auto();
+  }
 
   function auto() {
     clearInterval(timer);
+    if (paused || stage.querySelector(":focus-visible")) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    timer = setInterval(function () { cur = (cur + 1) % N; render(); }, 3200);
+    timer = setInterval(function () { lname.setAttribute("aria-live", "off"); cur = (cur + 1) % N; render(); }, 3200);
   }
 
   document.getElementById("prev").onclick = function () { go(cur - 1); };
   document.getElementById("next").onclick = function () { go(cur + 1); };
   stage.addEventListener("mouseenter", function () { clearInterval(timer); });
   stage.addEventListener("mouseleave", auto);
+  stage.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) clearInterval(timer); });
+  stage.addEventListener("focusout", function () { setTimeout(auto); });
+  // Deslizar con el dedo
+  stage.addEventListener("touchstart", function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", function (e) {
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  pauseBtn.hidden = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  pauseBtn.onclick = function () {
+    paused = !paused;
+    pauseBtn.textContent = paused ? "Reanudar carrusel" : "Pausar carrusel";
+    auto();
+  };
   document.addEventListener("keydown", function (e) {
     if (!document.getElementById("home").classList.contains("on")) return;
     if (e.key === "ArrowLeft") go(cur - 1);
@@ -119,7 +150,7 @@
     if (p.src && play) return playVideo(p);
     var v = document.createElement("button");
     v.className = "vid";
-    v.setAttribute("aria-label", "Reproducir video de " + p.name);
+    v.setAttribute("aria-label", p.src ? "Reproducir video de " + p.name : "Video de " + p.name + " próximamente");
     v.innerHTML = '<span class="play"></span>' + (p.src ? "" : '<span class="soon">Video próximamente</span>');
     v.onclick = function () { if (p.src) playVideo(p); };
     player.appendChild(v);
@@ -141,19 +172,45 @@
       el.allowFullscreen = true;
     } else {
       el = document.createElement("video");
+      el.setAttribute("aria-label", "Video de " + p.name);
       el.src = p.src; el.controls = true; el.autoplay = true; el.playsInline = true;
     }
     player.innerHTML = "";
     player.appendChild(el);
   }
 
+  // Enlaces circulares: la categoría 1 lleva a la 11 (anterior) y a la 2 (siguiente).
+  function catLinks(c) {
+    var i = CATS.indexOf(c);
+    var prev = CATS[(i - 1 + N) % N], next = CATS[(i + 1) % N];
+    var a = document.getElementById("catPrev"), b = document.getElementById("catNext");
+    a.href = "#" + prev.id; a.textContent = "‹ " + prev.name;
+    b.href = "#" + next.id; b.textContent = next.name + " ›";
+  }
+
+  // Reproductor de la página principal. Se quita al salir para que no suene sobre los videos.
+  function music(on) {
+    var box = document.getElementById("music");
+    if (!on) { box.innerHTML = ""; return; }
+    if (box.firstChild) return;
+    var id = driveId(CANCION);
+    if (!id) { box.textContent = "Canción próximamente"; return; }
+    var f = document.createElement("iframe");
+    f.src = "https://drive.google.com/file/d/" + id + "/preview";
+    f.title = "Canción de la gala";
+    f.allow = "autoplay";
+    box.appendChild(f);
+  }
+
   function showCat(c) {
     currentCat = c;
+    catLinks(c);
     document.getElementById("ctitle").textContent = c.name;
     thumbs.innerHTML = "";
     c.cands.forEach(function (p, i) {
       var b = document.createElement("button");
       b.className = "thumb";
+      b.type = "button";
       b.textContent = p.name;
       b.onclick = function () { select(i, true); };
       thumbs.appendChild(b);
@@ -174,6 +231,11 @@
   var modal = document.getElementById("modal");
   var winnerBtn = document.getElementById("winnerBtn");
 
+  // Mientras el modal está abierto, el resto de la página no recibe foco.
+  function lock(on) {
+    [].forEach.call(document.querySelectorAll("body > header, body > main, body > footer, .skip"), function (el) { el.inert = on; });
+  }
+
   function openModal() {
     if (!currentCat) return;
     var playing = player.querySelector("video");
@@ -182,12 +244,14 @@
     document.getElementById("mcat").textContent = currentCat.name;
     document.getElementById("mname").textContent = currentCat.winner;
     modal.hidden = false;
+    lock(true);
     document.getElementById("mclose").focus();
     startConfetti();
   }
   function closeModal() {
     stopConfetti();
     modal.hidden = true;
+    lock(false);
     winnerBtn.focus();
   }
   // ---------- CONFETI ----------
@@ -262,8 +326,10 @@
   document.getElementById("back").onclick = function () { location.hash = "inicio"; };
 
   // ---------- RUTAS (#categoria-N) ----------
-  function route() {
+  function route(e) {
+    if (location.hash === "#cats") return; // enlace para saltar a las categorías
     stopConfetti();
+    lock(false);
     modal.hidden = true;
     player.innerHTML = "";   // corta el video al cambiar de página
     var h = location.hash.slice(1);
@@ -271,9 +337,20 @@
     document.getElementById("home").classList.toggle("on", !c);
     document.getElementById("cat").classList.toggle("on", !!c);
     window.scrollTo(0, 0);
+    music(!c);
     if (c) { showCat(c); clearInterval(timer); } else { auto(); }
+    document.title = (c ? c.name + " · " : "") + "Premios Marine 2026";
+    if (e) (c ? document.getElementById("ctitle") : cards[cur]).focus({ preventScroll: true });
   }
   window.addEventListener("hashchange", route);
+  document.querySelector(".skip").onclick = function (e) {
+    e.preventDefault();
+    if (location.hash && location.hash !== "#inicio") location.hash = "inicio";
+    setTimeout(function () {
+      var h = document.getElementById("cats");
+      h.scrollIntoView(); h.focus({ preventScroll: true });
+    }, 50);
+  };
 
   render();
   route();
