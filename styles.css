@@ -60,6 +60,7 @@ h1{font-weight:400;font-size:38px;line-height:1.25;margin:14px 0;color:var(--gol
 .vid{position:relative;background:linear-gradient(160deg,#2a2518,#14141b);display:flex;align-items:center;justify-content:center;border:0;width:100%;height:100%;padding:0}
 /* El video se ve completo (vertical, cuadrado u horizontal), sin recortes */
 .player video{display:block;width:100%;height:100%;object-fit:contain}
+.player iframe{display:block;width:100%;height:100%;border:0}
 .play{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;transition:.25s}
 .play::after{content:"";border-left:18px solid var(--gold);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
 .vid:hover .play{background:rgba(217,184,119,.18);transform:scale(1.1)}

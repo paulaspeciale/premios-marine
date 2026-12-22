@@ -125,9 +125,24 @@
     player.appendChild(v);
   }
 
+  // Los enlaces de Google Drive son páginas, no archivos de video: van en un iframe.
+  function driveId(src) {
+    var m = src.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]+)/);
+    return m && m[1];
+  }
+
   function playVideo(p) {
-    var el = document.createElement("video");
-    el.src = p.src; el.controls = true; el.autoplay = true; el.playsInline = true;
+    var id = driveId(p.src), el;
+    if (id) {
+      el = document.createElement("iframe");
+      el.src = "https://drive.google.com/file/d/" + id + "/preview";
+      el.title = "Video de " + p.name;
+      el.allow = "autoplay; fullscreen";
+      el.allowFullscreen = true;
+    } else {
+      el = document.createElement("video");
+      el.src = p.src; el.controls = true; el.autoplay = true; el.playsInline = true;
+    }
     player.innerHTML = "";
     player.appendChild(el);
   }
@@ -163,6 +178,7 @@
     if (!currentCat) return;
     var playing = player.querySelector("video");
     if (playing) playing.pause();
+    if (player.querySelector("iframe")) select(sel, false); // un iframe no se puede pausar: se quita
     document.getElementById("mcat").textContent = currentCat.name;
     document.getElementById("mname").textContent = currentCat.winner;
     modal.hidden = false;
