@@ -135,6 +135,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 24px 40p
   .dots button.on::before,.thumb[aria-pressed="true"]{background:Highlight;color:HighlightText}
 }
 
+/* CORONA DE LAUREL EN LAS CARDS */
+.wreath{position:relative;width:160px;height:132px;flex:none}
+.wreath .laurel{width:100%;height:100%;opacity:1}
+.wreath svg:not(.laurel){position:absolute;left:62px;top:8px;width:36px;height:36px}
+.wreath strong{position:absolute;left:0;right:0;top:48px;font-size:48px;line-height:1;font-weight:400;font-variant-numeric:lining-nums}
+.card span.long{font-size:16px}
+
 /* MÓVIL (al final para que prevalezca) */
 body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 @media(max-width:720px){
@@ -148,6 +155,7 @@ body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(saf
   .stage{height:310px}
   .card{width:200px;height:260px;margin-left:-100px}
   .card span{font-size:19px}
+  .card span.long{font-size:14px}
   .arrow{top:125px;width:44px;font-size:34px}
   .stage .arrow{background:rgba(16,17,23,.8);border-radius:50%;height:44px;top:128px}
   .arrow.l{left:6px}.arrow.r{right:6px}

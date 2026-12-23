@@ -33,6 +33,22 @@
   function start() {
   var icon = '<svg aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke="#2a1d08" stroke-width="3" stroke-linejoin="round"><path d="M32 6l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 24l17-2z"/></svg>';
 
+  // Corona de laurel: dos ramas en espejo, con las hojas repartidas sobre un arco.
+  function laurel() {
+    var leaf = "M0 0C4 -6 12 -6 18 0C12 6 4 6 0 0Z", rama = "";
+    for (var k = 0; k < 8; k++) {
+      var deg = 108 + k * 18, a = deg * Math.PI / 180;
+      var x = (80 + 52 * Math.cos(a)).toFixed(1), y = (68 + 52 * Math.sin(a)).toFixed(1);
+      var s = (1 - k * 0.04).toFixed(2);
+      [deg + 90 - 38, deg + 90 + 38].forEach(function (r) {
+        rama += '<path d="' + leaf + '" transform="translate(' + x + ' ' + y + ') rotate(' + r + ') scale(' + s + ')"/>';
+      });
+    }
+    rama += '<path d="M80 120C47 122 27 97 28 68C28 46 39 29 55 21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>';
+    return '<svg class="laurel" viewBox="0 0 160 132" fill="currentColor" aria-hidden="true" focusable="false">' +
+      '<g>' + rama + '</g><g transform="matrix(-1 0 0 1 160 0)">' + rama + '</g></svg>';
+  }
+
   // ---------- CARRUSEL ----------
   var stage = document.getElementById("stage");
   var dots = document.getElementById("dots");
@@ -44,7 +60,9 @@
     var b = document.createElement("button");
     b.className = "card";
     b.type = "button";
-    b.innerHTML = icon + "<span>" + c.name + "</span><small>" + c.count + " nominados</small>";
+    b.innerHTML = '<div class="wreath">' + laurel() + icon + '<strong>' + c.count + '</strong></div><span' +
+      (c.name.length > 30 ? ' class="long"' : '') + '>' + c.name + '</span>';
+    b.setAttribute("aria-label", c.name + ", " + c.count + " nominados");
     b.addEventListener("click", function () {
       if (i === cur) location.hash = c.id; else go(i);
     });
