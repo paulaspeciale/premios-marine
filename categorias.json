@@ -424,6 +424,54 @@
         }
       ],
       "ganador": "Diego Salas"
+    },
+    {
+      "id": "categoria-12",
+      "nombre": "VEHEMENCIA",
+      "soloGanador": true,
+      "cantidadNominados": 0,
+      "nominados": [],
+      "ganador": "La mamá de Albere"
+    },
+    {
+      "id": "categoria-13",
+      "nombre": "PERÓN, EL PRIMER TRABAJADOR",
+      "soloGanador": true,
+      "cantidadNominados": 0,
+      "nominados": [],
+      "ganador": "Facundo Moyano como primer feminista"
+    },
+    {
+      "id": "categoria-14",
+      "nombre": "Lipopapada de canje",
+      "soloGanador": true,
+      "cantidadNominados": 0,
+      "nominados": [],
+      "ganador": "La Coqueta"
+    },
+    {
+      "id": "categoria-15",
+      "nombre": "Efecto fósforo disparador",
+      "soloGanador": true,
+      "cantidadNominados": 0,
+      "nominados": [],
+      "ganador": "Popmaximo"
+    },
+    {
+      "id": "categoria-16",
+      "nombre": "Momento solemne",
+      "soloGanador": true,
+      "cantidadNominados": 0,
+      "nominados": [],
+      "ganador": "Tute"
+    },
+    {
+      "id": "categoria-17",
+      "nombre": "In memoriam",
+      "soloGanador": true,
+      "cantidadNominados": 0,
+      "nominados": [],
+      "ganador": ""
     }
   ]
 }

@@ -15,6 +15,7 @@
           id: c.id,
           name: c.nombre,
           winner: c.ganador,
+          solo: !!c.soloGanador,
           count: c.cantidadNominados != null ? c.cantidadNominados : c.nominados.length,
           cands: c.nominados.map(function (n) {
             return { name: n.nombre, desc: n.descripcion || "", src: n.video || "", fmt: n.formato || "vertical" };
@@ -31,7 +32,7 @@
     });
 
   function start() {
-  var icon = '<svg aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke="#2a1d08" stroke-width="3" stroke-linejoin="round"><path d="M32 6l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 24l17-2z"/></svg>';
+  var icon = '<svg aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke="#0e0e10" stroke-width="3" stroke-linejoin="round"><path d="M32 6l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 24l17-2z"/></svg>';
 
   // Corona de laurel: dos ramas en espejo, con las hojas repartidas sobre un arco.
   function laurel() {
@@ -58,11 +59,11 @@
 
   CATS.forEach(function (c, i) {
     var b = document.createElement("button");
-    b.className = "card";
+    b.className = c.solo ? "card solo" : "card";
     b.type = "button";
-    b.innerHTML = '<div class="wreath">' + laurel() + icon + '<strong>' + c.count + '</strong></div><span' +
+    b.innerHTML = '<div class="wreath">' + laurel() + icon + (c.solo ? '' : '<strong>' + c.count + '</strong>') + '</div><span' +
       (c.name.length > 30 ? ' class="long"' : '') + '>' + c.name + '</span>';
-    b.setAttribute("aria-label", c.name + ", " + c.count + " nominados");
+    b.setAttribute("aria-label", c.solo ? c.name : c.name + ", " + c.count + " nominados");
     b.addEventListener("click", function () {
       if (i === cur) location.hash = c.id; else go(i);
     });
@@ -225,6 +226,11 @@
     catLinks(c);
     document.getElementById("ctitle").textContent = c.name;
     thumbs.innerHTML = "";
+    // Categorías sin nominados: corona y botón del ganador (sin videos ni miniaturas).
+    document.getElementById("cat").classList.toggle("solo", c.solo);
+    document.getElementById("solo").innerHTML = c.solo ? '<div class="wreath">' + laurel() + icon + '</div>' : "";
+    winnerBtn.hidden = c.solo && !c.winner;
+    if (c.solo) return;
     c.cands.forEach(function (p, i) {
       var b = document.createElement("button");
       b.className = "thumb";
@@ -239,7 +245,7 @@
   document.getElementById("tprev").onclick = function () { select(sel - 1, true); };
   document.getElementById("tnext").onclick = function () { select(sel + 1, true); };
   document.addEventListener("keydown", function (e) {
-    if (!currentCat || !modal.hidden || e.target.tagName === "VIDEO") return;
+    if (!currentCat || currentCat.solo || !modal.hidden || e.target.tagName === "VIDEO") return;
     if (!document.getElementById("cat").classList.contains("on")) return;
     if (e.key === "ArrowLeft") select(sel - 1, true);
     else if (e.key === "ArrowRight") select(sel + 1, true);
@@ -276,7 +282,7 @@
   var cv = document.getElementById("confetti"), cx = cv.getContext("2d");
   var bits = [], raf = null, spawnUntil = 0, last = 0;
   var VELOCIDAD = 1.8; // 1 = como antes; más alto = confeti más rápido
-  var COLORS = ["#f3dfae", "#d9b877", "#c99a4e", "#a9803f", "#ffffff", "#e9c98a"];
+  var COLORS = ["#d7c9ec", "#b79ddc", "#b79ddc", "#7a3ba9", "#ffffff", "#b79ddc"];
 
   function sizeCanvas() {
     var r = window.devicePixelRatio || 1;
