@@ -216,3 +216,21 @@ footer{box-shadow:0 -10px 18px -14px rgba(122,59,169,.8);margin-top:30px}
 .solo-panel .wreath{width:min(320px,80%);height:auto;aspect-ratio:160/132}
 .solo-panel .wreath svg:not(.laurel){left:30%;top:24%;width:40%;height:48%;stroke:var(--goldhi);stroke-width:2}
 #cat.solo .now{justify-content:center}
+
+/* HEADER + HERO = ALTO COMPLETO DE LA PANTALLA */
+:root{--header-h:56px}
+header{height:var(--header-h);padding-block:0;align-content:center}
+.hero{
+  --alto:calc(100vh - var(--header-h) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  min-height:var(--alto);align-content:center}
+@supports(height:100svh){
+  .hero{--alto:calc(100svh - var(--header-h) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+}
+@media(min-width:721px){
+  /* el fondo cubre todo el hero; puede recortar un poco los bordes según la pantalla */
+  #home::before{max-width:none;aspect-ratio:auto;height:calc(100svh - var(--header-h));background-size:auto,auto,cover}
+}
+@media(max-width:720px){
+  :root{--header-h:64px}
+  .hero{min-height:var(--alto)}
+}
