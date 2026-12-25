@@ -14,11 +14,10 @@
         return {
           id: c.id,
           name: c.nombre,
-          winner: c.ganador,
-          solo: !!c.soloGanador,
+          winner: c.ganador || "",
           count: c.cantidadNominados != null ? c.cantidadNominados : c.nominados.length,
           cands: c.nominados.map(function (n) {
-            return { name: n.nombre, desc: n.descripcion || "", src: n.video || "", fmt: n.formato || "vertical" };
+            return { name: n.nombre, desc: /^\s*bre[vb]e descripci[oó]n/i.test(n.descripcion || "") ? "" : n.descripcion || "", src: n.video || "", fmt: n.formato || "vertical" };
           })
         };
       });
@@ -26,11 +25,9 @@
       CANCION = data.cancion || "";
       start();
     })
-    .catch(function (err) {
-      console.error(err);
+    .catch(function () {
       document.getElementById("stage").innerHTML =
         '<p class="error">No se pudo cargar categorias.json. Abre el sitio desde un servidor local (por ejemplo: python3 -m http.server) y no directamente como archivo.</p>';
-      document.querySelector("#stage .error").append(" Detalle: " + err.message);
     });
 
   function start() {
@@ -61,11 +58,11 @@
 
   CATS.forEach(function (c, i) {
     var b = document.createElement("button");
-    b.className = c.solo ? "card solo" : "card";
+    b.className = "card";
     b.type = "button";
-    b.innerHTML = '<div class="wreath">' + laurel() + icon + (c.solo ? '' : '<strong>' + c.count + '</strong>') + '</div><span' +
+    b.innerHTML = '<div class="wreath">' + laurel() + icon + '<strong>' + c.count + '</strong></div><span' +
       (c.name.length > 30 ? ' class="long"' : '') + '>' + c.name + '</span>';
-    b.setAttribute("aria-label", c.solo ? c.name : c.name + ", " + c.count + " nominados");
+    b.setAttribute("aria-label", c.name + ", " + c.count + " nominados");
     b.addEventListener("click", function () {
       if (i === cur) location.hash = c.id; else go(i);
     });
@@ -167,6 +164,7 @@
     var t = thumbs.children[sel];
     thumbs.scrollTo({ left: t.offsetLeft - (thumbs.clientWidth - t.offsetWidth) / 2, behavior: "smooth" });
 
+    player.classList.remove("full");
     player.innerHTML = "";
     if (p.src && play) return playVideo(p);
     var v = document.createElement("button");
@@ -198,6 +196,33 @@
     }
     player.innerHTML = "";
     player.appendChild(el);
+
+    // Pantalla completa mientras se reproduce; al terminar vuelve a la página.
+    var salir = function () {
+      var actual = document.fullscreenElement || document.webkitFullscreenElement;
+      if (actual === player) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    };
+    var entrar = player.requestFullscreen || player.webkitRequestFullscreen;
+    if (entrar) {
+      var r = entrar.call(player);
+      if (r && r.catch) r.catch(function () {});
+    } else if (id) { // iPhone con Drive
+      player.classList.add("full");
+    } else if (el.webkitEnterFullscreen) { // iPhone
+      el.addEventListener("loadedmetadata", function () { el.webkitEnterFullscreen(); });
+    }
+    if (id) { // Drive no avisa cuando termina: botón para volver
+      var x = document.createElement("button");
+      x.type = "button"; x.className = "salir"; x.textContent = "✕ Volver";
+      x.onclick = function () { salir(); select(sel, false); };
+      player.appendChild(x);
+    } else {
+      el.addEventListener("ended", function () {
+        if (el.webkitDisplayingFullscreen) el.webkitExitFullscreen();
+        salir();
+        select(sel, false);
+      });
+    }
   }
 
   // Enlaces circulares: la categoría 1 lleva a la 11 (anterior) y a la 2 (siguiente).
@@ -212,7 +237,7 @@
   // Reproductor de la página principal. Se quita al salir para que no suene sobre los videos.
   function music(on) {
     var box = document.getElementById("music");
-    if (!box) return; // la música es opcional
+    if (!box) return;
     if (!on) { box.innerHTML = ""; return; }
     if (box.firstChild) return;
     var id = driveId(CANCION);
@@ -229,12 +254,6 @@
     catLinks(c);
     document.getElementById("ctitle").textContent = c.name;
     thumbs.innerHTML = "";
-    // Categorías sin nominados: corona y botón del ganador (sin videos ni miniaturas).
-    document.getElementById("cat").classList.toggle("solo", c.solo);
-    document.getElementById("solo").innerHTML = c.solo ? '<div class="wreath">' + laurel() + icon + '</div>' : "";
-    winnerBtn.hidden = c.solo && !c.winner;
-    fotos.hidden = c.id !== "categoria-6"; // solo en Amenaza del año
-    if (c.solo) return;
     c.cands.forEach(function (p, i) {
       var b = document.createElement("button");
       b.className = "thumb";
@@ -243,13 +262,19 @@
       b.onclick = function () { select(i, true); };
       thumbs.appendChild(b);
     });
-    select(0, false);
+    var solo = !c.cands.length;
+    player.hidden = solo;
+    document.querySelector("#cat .strip").hidden = solo;
+    if (solo) {
+      document.getElementById("pname").textContent = "";
+      document.getElementById("pdesc").textContent = "";
+    } else select(0, false);
   }
 
   document.getElementById("tprev").onclick = function () { select(sel - 1, true); };
   document.getElementById("tnext").onclick = function () { select(sel + 1, true); };
   document.addEventListener("keydown", function (e) {
-    if (!currentCat || currentCat.solo || !modal.hidden || e.target.tagName === "VIDEO") return;
+    if (!currentCat || !currentCat.cands.length || !modal.hidden || e.target.tagName === "VIDEO") return;
     if (!document.getElementById("cat").classList.contains("on")) return;
     if (e.key === "ArrowLeft") select(sel - 1, true);
     else if (e.key === "ArrowRight") select(sel + 1, true);
@@ -270,7 +295,7 @@
     if (playing) playing.pause();
     if (player.querySelector("iframe")) select(sel, false); // un iframe no se puede pausar: se quita
     document.getElementById("mcat").textContent = currentCat.name;
-    document.getElementById("mname").textContent = currentCat.winner;
+    document.getElementById("mname").textContent = currentCat.winner || "Por anunciar";
     modal.hidden = false;
     lock(true);
     document.getElementById("mclose").focus();
@@ -353,26 +378,13 @@
 
   document.getElementById("back").onclick = function () { location.hash = "inicio"; };
 
-  // ---------- FOTOS AMPLIADAS ----------
-  var fotos = document.getElementById("fotos"), visor = document.getElementById("visor");
-  fotos.addEventListener("click", function (e) {
-    var b = e.target.closest(".foto");
-    if (!b) return;
-    var img = b.querySelector("img"), big = document.getElementById("vimg");
-    big.src = img.src;
-    big.alt = img.alt;
-    visor.showModal();
-  });
-  document.getElementById("vclose").onclick = function () { visor.close(); };
-  visor.addEventListener("click", function (e) { if (e.target === visor) visor.close(); }); // clic afuera
-
   // ---------- RUTAS (#categoria-N) ----------
   function route(e) {
     if (location.hash === "#cats") return; // enlace para saltar a las categorías
-    visor.close();
     stopConfetti();
     lock(false);
     modal.hidden = true;
+    player.classList.remove("full");
     player.innerHTML = "";   // corta el video al cambiar de página
     var h = location.hash.slice(1);
     var c = CATS.filter(function (x) { return x.id === h; })[0];
