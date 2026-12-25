@@ -207,24 +207,9 @@
     {
       "id": "categoria-6",
       "nombre": "AMENAZA DEL AÑO",
-      "cantidadNominados": 3,
-      "nominados": [
-        {
-          "nombre": "Ni el felpudo te va a quedar (en referencia a Mochi)",
-          "descripcion": "Breve descripción del nominado.",
-          "video": ""
-        },
-        {
-          "nombre": "Todos los videos DENUNCIADOS! Por acoso e intimidación",
-          "descripcion": "Breve descripción del nominado.",
-          "video": ""
-        },
-        {
-          "nombre": "Estimada Marina: Solo te pido que bajes el video porque me afecta y esto no es una amenaza, pero te pueden citar para declarar. Vos sabras que hacer.",
-          "descripcion": "Breve descripción del nominado.",
-          "video": ""
-        }
-      ],
+      "soloGanador": true,
+      "cantidadNominados": 0,
+      "nominados": [],
       "ganador": "Lucía Vega"
     },
     {

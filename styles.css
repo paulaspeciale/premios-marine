@@ -234,3 +234,13 @@ header{height:var(--header-h);padding-block:0;align-content:center}
   :root{--header-h:64px}
   .hero{min-height:var(--alto)}
 }
+
+/* FOTOS DE AMENAZA DEL AÑO: tres en fila, también en el celular */
+.fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,16px);margin:16px 0}
+.fotos[hidden]{display:none}
+.foto{padding:0;background:var(--bg2);border:1px solid var(--violet);border-radius:6px;overflow:hidden;cursor:zoom-in}
+.foto img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.visor{border:0;padding:0;background:none;color:var(--text);max-width:94vw;max-height:94vh;text-align:right;overflow:hidden}
+.visor::backdrop{background:rgba(6,6,10,.92)}
+.visor img{display:block;margin:8px auto 0;max-width:94vw;max-height:calc(94vh - 60px);max-height:calc(94svh - 60px)}
+.visor .back{margin:0;background:var(--bg)}

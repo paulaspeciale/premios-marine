@@ -230,6 +230,7 @@
     document.getElementById("cat").classList.toggle("solo", c.solo);
     document.getElementById("solo").innerHTML = c.solo ? '<div class="wreath">' + laurel() + icon + '</div>' : "";
     winnerBtn.hidden = c.solo && !c.winner;
+    fotos.hidden = c.id !== "categoria-6"; // solo en Amenaza del año
     if (c.solo) return;
     c.cands.forEach(function (p, i) {
       var b = document.createElement("button");
@@ -349,9 +350,23 @@
 
   document.getElementById("back").onclick = function () { location.hash = "inicio"; };
 
+  // ---------- FOTOS AMPLIADAS ----------
+  var fotos = document.getElementById("fotos"), visor = document.getElementById("visor");
+  fotos.addEventListener("click", function (e) {
+    var b = e.target.closest(".foto");
+    if (!b) return;
+    var img = b.querySelector("img"), big = document.getElementById("vimg");
+    big.src = img.src;
+    big.alt = img.alt;
+    visor.showModal();
+  });
+  document.getElementById("vclose").onclick = function () { visor.close(); };
+  visor.addEventListener("click", function (e) { if (e.target === visor) visor.close(); }); // clic afuera
+
   // ---------- RUTAS (#categoria-N) ----------
   function route(e) {
     if (location.hash === "#cats") return; // enlace para saltar a las categorías
+    visor.close();
     stopConfetti();
     lock(false);
     modal.hidden = true;

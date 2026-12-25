@@ -45,6 +45,13 @@
     <h1 class="sec" id="ctitle" tabindex="-1"></h1>
     <div class="player" id="player"></div>
     <div class="solo-panel" id="solo" aria-hidden="true"></div>
+    <div class="fotos" id="fotos" hidden>
+      <!-- Pon el nombre de tus imágenes en src y quita esta marca de comentario y la de abajo
+      <button class="foto" type="button"><img src="amenaza1.jpg" alt="Amenaza 1"></button>
+      <button class="foto" type="button"><img src="amenaza2.jpg" alt="Amenaza 2"></button>
+      <button class="foto" type="button"><img src="amenaza3.jpg" alt="Amenaza 3"></button>
+      -->
+    </div>
     <div class="now">
       <div aria-live="polite"><h2 id="pname"></h2><p id="pdesc"></p></div>
       <button class="cta" id="winnerBtn">Ver ganador</button>
@@ -72,6 +79,11 @@
     <h3 class="mname" id="mname"></h3>
   </div>
 </div>
+
+<dialog class="visor" id="visor" aria-label="Imagen ampliada">
+  <button class="back" id="vclose" type="button" autofocus>Cerrar ×</button>
+  <img id="vimg" alt="">
+</dialog>
 
 <footer>
   <!-- -->
