@@ -26,9 +26,11 @@
       CANCION = data.cancion || "";
       start();
     })
-    .catch(function () {
+    .catch(function (err) {
+      console.error(err);
       document.getElementById("stage").innerHTML =
         '<p class="error">No se pudo cargar categorias.json. Abre el sitio desde un servidor local (por ejemplo: python3 -m http.server) y no directamente como archivo.</p>';
+      document.querySelector("#stage .error").append(" Detalle: " + err.message);
     });
 
   function start() {
@@ -210,6 +212,7 @@
   // Reproductor de la página principal. Se quita al salir para que no suene sobre los videos.
   function music(on) {
     var box = document.getElementById("music");
+    if (!box) return; // la música es opcional
     if (!on) { box.innerHTML = ""; return; }
     if (box.firstChild) return;
     var id = driveId(CANCION);
