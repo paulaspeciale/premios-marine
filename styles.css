@@ -298,3 +298,40 @@ footer{box-shadow:0 -10px 18px -14px rgba(122,59,169,.8);margin-top:30px}
     mask-image: linear-gradient(to bottom, #000 60%, rgba(0,0,0,.7) 76%, rgba(0,0,0,.25) 90%, transparent);
   }
 }
+
+/* Nombre del nominado centrado bajo el video */
+@media(min-width:600px){
+  #cat .now{text-align:center}
+}
+
+/* NOMINADOS A LA MISMA ALTURA QUE EL REPRODUCTOR, botones anchos y letra grande */
+@media(min-width:600px){
+  /* El alto del video también depende del ancho, para que a los botones les quede lugar */
+  #cat{
+    --alto:clamp(260px,min(100vh - 270px,(100vw - 440px) * 16 / 9),720px);
+    --alto:clamp(260px,min(100svh - 270px,(100vw - 440px) * 16 / 9),720px);
+  }
+  #cat .escenario{gap:32px;align-items:flex-start}
+  #cat .principal{flex:0 0 calc(var(--alto) * 9 / 16)}
+  #cat .lado{flex:0 1 300px;height:var(--alto)}
+  #cat .lado:has(.thumbs.dos){flex-basis:500px}
+  #cat .lado-t{margin:0 0 8px;line-height:1.1}
+  #cat .thumbs{padding:0;grid-auto-rows:minmax(44px,1fr)}
+  #cat .thumb{padding:4px 12px;font-size:clamp(14px,2.4vh,18px);line-height:1.25}
+  /* El foco va por dentro para que no se recorte */
+  #cat .thumb:focus-visible{outline-offset:-5px}
+  #cat .thumb[aria-pressed="true"]:focus-visible{outline-color:#0e0e10}
+}
+
+/* CONTROLES DEL VIDEO: el reproductor de Drive necesita ancho para mostrar su barra */
+#cat .player{width:100%;height:70vh;height:70svh;min-height:420px;aspect-ratio:auto}
+@media(min-width:600px){
+  #cat .principal{flex:0 0 max(calc(var(--alto) * 9 / 16),min(360px,55vw))}
+  #cat .player{width:100%;height:var(--alto);min-height:360px}
+  #cat .now{width:100%}
+  #cat .lado{height:max(var(--alto),360px)}
+}
+@media(max-height:500px) and (orientation:landscape){
+  #cat .player{height:85vh;height:85svh;min-height:260px}
+  #cat .lado{height:max(var(--alto),260px)}
+}
