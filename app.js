@@ -163,9 +163,12 @@
     });
     // Centra la miniatura elegida sin mover la página.
     var t = thumbs.children[sel];
-    thumbs.scrollTo({ left: t.offsetLeft - (thumbs.clientWidth - t.offsetWidth) / 2, behavior: "smooth" });
+    thumbs.scrollTo({
+      left: t.offsetLeft - (thumbs.clientWidth - t.offsetWidth) / 2,
+      top: t.offsetTop - (thumbs.clientHeight - t.offsetHeight) / 2,
+      behavior: "smooth"
+    });
 
-    player.classList.remove("full");
     player.innerHTML = "";
     if (p.src && play) return playVideo(p);
     var v = document.createElement("button");
@@ -197,33 +200,6 @@
     }
     player.innerHTML = "";
     player.appendChild(el);
-
-    // Pantalla completa mientras se reproduce; al terminar vuelve a la página.
-    var salir = function () {
-      var actual = document.fullscreenElement || document.webkitFullscreenElement;
-      if (actual === player) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-    };
-    var entrar = player.requestFullscreen || player.webkitRequestFullscreen;
-    if (entrar) {
-      var r = entrar.call(player);
-      if (r && r.catch) r.catch(function () {});
-    } else if (id) { // iPhone con Drive
-      player.classList.add("full");
-    } else if (el.webkitEnterFullscreen) { // iPhone
-      el.addEventListener("loadedmetadata", function () { el.webkitEnterFullscreen(); });
-    }
-    if (id) { // Drive no avisa cuando termina: botón para volver
-      var x = document.createElement("button");
-      x.type = "button"; x.className = "salir"; x.textContent = "✕ Volver";
-      x.onclick = function () { salir(); select(sel, false); };
-      player.appendChild(x);
-    } else {
-      el.addEventListener("ended", function () {
-        if (el.webkitDisplayingFullscreen) el.webkitExitFullscreen();
-        salir();
-        select(sel, false);
-      });
-    }
   }
 
   // Enlaces circulares: la categoría 1 lleva a la 11 (anterior) y a la 2 (siguiente).
@@ -255,6 +231,7 @@
     catLinks(c);
     document.getElementById("ctitle").textContent = c.name;
     thumbs.innerHTML = "";
+    thumbs.classList.toggle("dos", c.cands.length > 5); // muchos nominados: dos columnas
     c.cands.forEach(function (p, i) {
       var b = document.createElement("button");
       b.className = "thumb";
@@ -429,7 +406,6 @@
     lock(false);
     modal.hidden = true;
     document.getElementById("mvideo").innerHTML = "";
-    player.classList.remove("full");
     player.innerHTML = "";   // corta el video al cambiar de página
     var h = location.hash.slice(1);
     var c = CATS.filter(function (x) { return x.id === h; })[0];
