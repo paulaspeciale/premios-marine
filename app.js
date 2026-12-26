@@ -15,6 +15,7 @@
           id: c.id,
           name: c.nombre,
           winner: c.ganador || "",
+          winnerSrc: c.videoGanador || "",
           count: c.cantidadNominados != null ? c.cantidadNominados : c.nominados.length,
           cands: c.nominados.map(function (n) {
             return { name: n.nombre, desc: /^\s*bre[vb]e descripci[oó]n/i.test(n.descripcion || "") ? "" : n.descripcion || "", src: n.video || "", fmt: n.formato || "vertical" };
@@ -289,6 +290,47 @@
     [].forEach.call(document.querySelectorAll("body > header, body > main, body > footer, .skip"), function (el) { el.inert = on; });
   }
 
+  var mvideo = document.getElementById("mvideo");
+
+  // Palabras de un texto, sin mayúsculas, tildes ni signos.
+  function palabras(s) {
+    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
+  }
+
+  // Video del ganador: "videoGanador" si está en el JSON; si no, el del nominado que coincide.
+  function winnerVideo(c) {
+    if (c.winnerSrc) return c.winnerSrc;
+    var w = palabras(c.winner);
+    if (!w.length) return "";
+    var iguales = c.cands.filter(function (p) { return palabras(p.name).join(" ") === w.join(" "); });
+    // Admite nombres abreviados ("Cheba"), siempre que coincida un solo nominado.
+    if (!iguales.length) iguales = c.cands.filter(function (p) {
+      var n = palabras(p.name);
+      return w.every(function (x) { return n.indexOf(x) > -1; });
+    });
+    return iguales.length === 1 ? iguales[0].src : "";
+  }
+
+  function showWinnerVideo(c) {
+    var src = winnerVideo(c), id = driveId(src), el;
+    mvideo.innerHTML = "";
+    mvideo.hidden = !src;
+    mvideo.parentNode.classList.toggle("con-video", !!src);
+    if (!src) return;
+    if (id) {
+      el = document.createElement("iframe");
+      el.src = "https://drive.google.com/file/d/" + id + "/preview";
+      el.allow = "autoplay; fullscreen";
+      el.allowFullscreen = true;
+      el.title = "Video del ganador: " + c.winner;
+    } else {
+      el = document.createElement("video");
+      el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true;
+      el.setAttribute("aria-label", "Video del ganador: " + c.winner);
+    }
+    mvideo.appendChild(el);
+  }
+
   function openModal() {
     if (!currentCat) return;
     var playing = player.querySelector("video");
@@ -296,6 +338,7 @@
     if (player.querySelector("iframe")) select(sel, false); // un iframe no se puede pausar: se quita
     document.getElementById("mcat").textContent = currentCat.name;
     document.getElementById("mname").textContent = currentCat.winner || "Por anunciar";
+    showWinnerVideo(currentCat);
     modal.hidden = false;
     lock(true);
     document.getElementById("mclose").focus();
@@ -303,6 +346,7 @@
   }
   function closeModal() {
     stopConfetti();
+    mvideo.innerHTML = ""; // corta el video al cerrar
     modal.hidden = true;
     lock(false);
     winnerBtn.focus();
@@ -384,6 +428,7 @@
     stopConfetti();
     lock(false);
     modal.hidden = true;
+    document.getElementById("mvideo").innerHTML = "";
     player.classList.remove("full");
     player.innerHTML = "";   // corta el video al cambiar de página
     var h = location.hash.slice(1);
