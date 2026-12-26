@@ -207,6 +207,7 @@
     {
       "id": "categoria-6",
       "nombre": "AMENAZA DEL AÑO",
+      "icono": "😤",
       "soloGanador": true,
       "cantidadNominados": 0,
       "nominados": [],
@@ -413,6 +414,7 @@
     {
       "id": "categoria-12",
       "nombre": "VEHEMENCIA",
+      "icono": "🔥",
       "soloGanador": true,
       "cantidadNominados": 0,
       "nominados": [],
@@ -421,6 +423,7 @@
     {
       "id": "categoria-13",
       "nombre": "PERÓN, EL PRIMER TRABAJADOR",
+      "icono": "✌️",
       "soloGanador": true,
       "cantidadNominados": 0,
       "nominados": [],
@@ -429,6 +432,7 @@
     {
       "id": "categoria-14",
       "nombre": "Lipopapada de canje",
+      "icono": "🤳",
       "soloGanador": true,
       "cantidadNominados": 0,
       "nominados": [],
@@ -437,6 +441,7 @@
     {
       "id": "categoria-15",
       "nombre": "Efecto fósforo disparador",
+      "icono": "🧨",
       "soloGanador": true,
       "cantidadNominados": 0,
       "nominados": [],
@@ -445,6 +450,7 @@
     {
       "id": "categoria-16",
       "nombre": "Momento solemne",
+      "icono": "🎩",
       "soloGanador": true,
       "cantidadNominados": 0,
       "nominados": [],
@@ -453,6 +459,8 @@
     {
       "id": "categoria-17",
       "nombre": "In memoriam",
+      "icono": "🕊️",
+      "video": "https://drive.google.com/file/d/1PoTdjHA1u2yBKEL4RrKv6zJj7OZvHLuT/view?usp=sharing",
       "soloGanador": true,
       "cantidadNominados": 0,
       "nominados": [],

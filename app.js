@@ -14,6 +14,8 @@
         return {
           id: c.id,
           name: c.nombre,
+          icon: c.icono || "🏆",
+          video: c.video || "",
           winner: c.ganador || "",
           winnerSrc: c.videoGanador || "",
           count: c.cantidadNominados != null ? c.cantidadNominados : c.nominados.length,
@@ -61,9 +63,9 @@
     var b = document.createElement("button");
     b.className = "card";
     b.type = "button";
-    b.innerHTML = '<div class="wreath">' + laurel() + icon + '<strong>' + c.count + '</strong></div><span' +
+    b.innerHTML = '<div class="wreath">' + laurel() + icon + '<strong>' + (c.count || c.icon) + '</strong></div><span' +
       (c.name.length > 30 ? ' class="long"' : '') + '>' + c.name + '</span>';
-    b.setAttribute("aria-label", c.name + ", " + c.count + " nominados");
+    b.setAttribute("aria-label", c.name + (c.count ? ", " + c.count + " nominados" : ""));
     b.addEventListener("click", function () {
       if (i === cur) location.hash = c.id; else go(i);
     });
@@ -241,11 +243,16 @@
       thumbs.appendChild(b);
     });
     var solo = !c.cands.length;
-    player.hidden = solo;
+    // Categoría sin nominados pero con video propio: reproductor horizontal (16:9).
+    var propio = solo && !!c.video;
+    document.getElementById("cat").classList.toggle("horizontal", propio);
+    player.hidden = solo && !propio;
+    winnerBtn.hidden = propio && !c.winner;
     document.querySelector("#cat .strip").hidden = solo;
     if (solo) {
       document.getElementById("pname").textContent = "";
       document.getElementById("pdesc").textContent = "";
+      if (propio) playVideo({ name: c.name, src: c.video });
     } else select(0, false);
   }
 
